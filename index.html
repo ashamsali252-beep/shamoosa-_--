@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12/12</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #FAF7EE;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 680px;
+      min-height: 400px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .pink-btn {
+      width: 132px;
+      height: 132px;
+      background-color: #F4B9A6;
+      border: none;
+      border-radius: 26px;
+      color: #161616;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(244, 185, 166, 0.35);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pink-btn:hover {
+      background-color: #efab95;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(244, 185, 166, 0.45);
+    }
+
+    .pink-btn:active {
+      transform: scale(0.97);
+    }
+
+    .stars-box {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 28% / 28%;
+      background: linear-gradient(145deg, #ffe36e 0%, #f5c418 65%, #dfa600 100%);
+      box-shadow: 0 8px 16px rgba(223, 166, 0, 0.22);
+      animation: floatStar 3.2s ease-in-out infinite;
+    }
+
+    .star::before,
+    .star::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: inherit;
+    }
+
+    .star::before {
+      transform: rotate(45deg);
+    }
+
+    .star.big {
+      width: 56px;
+      height: 56px;
+      top: 24px;
+      right: 8px;
+    }
+
+    .star.small {
+      width: 34px;
+      height: 34px;
+      top: 0;
+      right: 58px;
+      animation-delay: -1.4s;
+    }
+
+    @keyframes floatStar {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(4deg);
+      }
+    }
+
+    .prompt-text {
+      text-align: center;
+      font-size: clamp(26px, 4.5vw, 40px);
+      font-weight: 800;
+      line-height: 1.45;
+      color: #181818;
+      margin-top: 70px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .prompt-text.hide {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      position: absolute;
+      width: 100%;
+    }
+
+    .reveal-box {
+      display: none;
+      text-align: center;
+      margin-top: 48px;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-box.show {
+      display: block;
+    }
+
+    .win-message {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      line-height: 1.6;
+      color: #1c1c1c;
+      margin-bottom: 24px;
+    }
+
+    .reset-btn {
+      background-color: #F4B9A6;
+      color: #181818;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      background-color: #efab95;
+      transform: scale(1.03);
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-row">
+      <button class="pink-btn" id="openBtn" type="button">اضغطي هنا</button>
+
+      <div class="stars-box" aria-hidden="true">
+        <span class="star small"></span>
+        <span class="star big"></span>
+      </div>
+    </div>
+
+    <p class="prompt-text" id="promptText">سوف تربحين في شيء!</p>
+
+    <section class="reveal-box" id="revealBox" aria-live="polite">
+      <p class="win-message">مبروك يا احلى بنت في العالم ربحت في حبك وربحتي في حبي 💋</p>
+      <button class="reset-btn" id="resetBtn" type="button">إعادة</button>
+    </section>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const promptText = document.getElementById("promptText");
+    const revealBox = document.getElementById("revealBox");
+
+    openBtn.addEventListener("click", () => {
+      promptText.classList.add("hide");
+      revealBox.classList.add("show");
+    });
+
+    resetBtn.addEventListener("click", () => {
+      revealBox.classList.remove("show");
+      promptText.classList.remove("hide");
+    });
+  </script>
+</body>
+</html>
